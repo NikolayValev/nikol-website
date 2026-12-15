@@ -20,3 +20,6 @@ dist/
 
 # Local cache of the impeccable design hook (its config.json is shared).
 .impeccable/hook.cache.json
+
+# Vercel preview build output
+public/
