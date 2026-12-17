@@ -341,11 +341,6 @@ a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.18e
 
 .socials svg { display: block; width: 1.5rem; height: 1.5rem; fill: currentColor; }
 .socials img { width: auto; height: 1.15rem; }
-/* The Actors Access mark is two lines ("actors access" over "by Breakdown
-   Services"), so it sits a little taller than the IMDb mark to keep its
-   second line legible. */
-.socials img.socials-wide { height: 1.5rem; }
-
 .footer-credit {
   margin-block-start: var(--space-m);
   text-align: center;
