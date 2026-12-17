@@ -453,13 +453,14 @@ for (const [w, h] of [[1440, 900], [1024, 768], [820, 1180], [390, 1000]]) {
 }
 say('one gap and one side margin on home, gallery, headshots and reel; gallery pictures all one height', same.length === 0, same.join(' ; '));
 
-// --- Actors Access is in every footer ---
+// --- Actors Access is in every footer, as its logo ---
 const aa = [];
 for (const u of PAGES) {
   await p.goto(base + u, { waitUntil: 'domcontentloaded' });
   const ok = await p.evaluate(() => {
     const a = document.querySelector('.site-footer a[href="https://resumes.actorsaccess.com/nikoltsvetanova"]');
-    return !!a && a.textContent.trim() === 'Actors Access' && a.target === '_blank' && /noopener/.test(a.rel);
+    const img = a && a.querySelector('img[src="/assets/img/actors-access.png"]');
+    return !!a && !!img && img.complete && img.naturalWidth > 0 && a.textContent.trim() === 'Actors Access' && a.target === '_blank' && /noopener/.test(a.rel);
   });
   if (!ok) aa.push(u);
 }

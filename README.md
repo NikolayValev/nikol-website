@@ -168,6 +168,11 @@ Website". Two things about it are worth knowing before you touch the CSS:
   sections of About; those rules are gone from `.htaccess`. A server still
   carrying the old `.htaccess` sends them to About; `tools/verify-deploy.sh`
   checks for that.
+- **`assets/img/actors-access.png` is hand-made too.** It comes from a small
+  white-on-black screenshot of the Actors Access logo (`_source/images/ACTORS
+  ACCESS.jpg`), recoloured to a black mark on a transparent background so it
+  sits on the cream like the other icons. An official SVG from Actors Access
+  would be sharper; swap it in if one turns up.
 - **`assets/img/imdb.png` is not produced by `optimize-images.mjs`.** That
   script emits AVIF/WebP/JPEG, and JPEG would throw away the mark's
   transparency. It was resized once from `_source/images/IMDB.png`; redo it by
