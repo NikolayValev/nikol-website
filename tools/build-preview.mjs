@@ -80,6 +80,7 @@ const js = await readFile(join(ROOT, 'assets', 'js', 'site.js'), 'utf8');
 // The IMDb mark is a hand-made PNG outside the image manifest (it needs its
 // transparency), so the width-suffixed rewrite in buildPage never matches it.
 const imdbUri = `data:image/png;base64,${(await readFile(join(ROOT, 'assets', 'img', 'imdb.png'))).toString('base64')}`;
+const aaUri = `data:image/png;base64,${(await readFile(join(ROOT, 'assets', 'img', 'actors-access.png'))).toString('base64')}`;
 
 // Injected into every previewed page. Keeps the real nav feeling real while
 // routing through the parent, since a one-file preview has no server.
@@ -149,6 +150,7 @@ async function buildPage(file) {
   }
 
   html = html.split('"/assets/img/imdb.png"').join(`"${imdbUri}"`);
+  html = html.split('"/assets/img/actors-access.png"').join(`"${aaUri}"`);
 
   html = html.replace('</body>', `<script>${BRIDGE}</script>\n</body>`);
   return html;

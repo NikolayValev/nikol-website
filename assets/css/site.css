@@ -341,18 +341,10 @@ a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.18e
 
 .socials svg { display: block; width: 1.5rem; height: 1.5rem; fill: currentColor; }
 .socials img { width: auto; height: 1.15rem; }
-/* A link with words rather than a mark (Actors Access has no logo in the repo
-   yet): set to the weight and height of the IMDb mark beside it. */
-.socials .socials-text {
-  display: block;
-  font-size: var(--step--1);
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  line-height: 1.5rem;
-  text-decoration: none;
-  text-transform: uppercase;
-  white-space: nowrap;
-}
+/* The Actors Access mark is two lines ("actors access" over "by Breakdown
+   Services"), so it sits a little taller than the IMDb mark to keep its
+   second line legible. */
+.socials img.socials-wide { height: 1.5rem; }
 
 .footer-credit {
   margin-block-start: var(--space-m);
