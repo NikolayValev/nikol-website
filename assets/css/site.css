@@ -115,8 +115,7 @@ a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.18e
 
 /* No lines around pictures, at the owner's request: not on a selected picture,
    the home strip, the page body or the enlarged view, nor a tap highlight on
-   phones. Keyboard users get a slight dimming of the picture instead (and, in
-   the gallery, its caption); everything else keeps the outline above. */
+   phones. Keyboard users get a slight dimming of the picture instead; everything else keeps the outline above. */
 main:focus-visible,
 .strip-track:focus-visible,
 .lightbox:focus-visible,
@@ -548,8 +547,7 @@ html:has(.is-home) { overflow: hidden; }
 }
 .mosaic .figure { grid-column: span 2; }
 .mosaic .figure.is-narrow { grid-column: span 1; }
-.mosaic .figure > a { display: block; height: var(--pic-h); }
-.mosaic .figure picture,
+.mosaic .figure picture { height: var(--pic-h); }
 .mosaic .figure img { width: 100%; height: 100%; }
 .mosaic .figure img { object-fit: cover; }
 
@@ -604,8 +602,6 @@ html:has(.is-home) { overflow: hidden; }
     inset: 0;
     z-index: 1;
     display: grid;
-    /* The wash covers the picture's link; let clicks through to it. */
-    pointer-events: none;
     place-content: center;
     margin: 0;
     padding: var(--space-s);
@@ -618,8 +614,7 @@ html:has(.is-home) { overflow: hidden; }
     transition: opacity 240ms ease;
   }
 
-  .mosaic .figure:hover figcaption,
-  .mosaic .figure:focus-within figcaption { opacity: 1; }
+  .mosaic .figure:hover figcaption { opacity: 1; }
 }
 
 .span-2 { grid-column: span 2; }
@@ -650,7 +645,7 @@ html:has(.is-home) { overflow: hidden; }
 
 .resume-link { margin-block-start: var(--space-m); }
 
-/* ---------- Lightbox ---------- */
+/* ---------- Lightbox (Headshots only) ---------- */
 /* The enlarged view fills the screen in the page's own cream. The picture is
    centred; arrows sit either side of it, or under it on phones where there is
    no room beside it. Swiping works too (site.js). */

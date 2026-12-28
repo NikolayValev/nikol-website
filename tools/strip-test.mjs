@@ -421,7 +421,7 @@ for (const [w, h] of [[1440, 900], [1024, 768], [820, 1180], [390, 1000]]) {
   const gal = await p.evaluate(() => {
     const f = [...document.querySelectorAll('.mosaic .figure')].map((e) => e.getBoundingClientRect());
     const mos = document.querySelector('.mosaic').getBoundingClientRect();
-    const imgs = [...document.querySelectorAll('.mosaic .figure > a')].map((e) => e.getBoundingClientRect());
+    const imgs = [...document.querySelectorAll('.mosaic .figure > picture')].map((e) => e.getBoundingClientRect());
     // rows: group by top edge; every picture in a row ends at the same bottom
     const rows = {};
     imgs.forEach((r) => { const k = Math.round(r.top); (rows[k] = rows[k] || []).push(r.bottom); });
@@ -454,7 +454,7 @@ say('one gap and one side margin on home, gallery, headshots and reel; gallery p
 // --- Actors Access is in every footer, as its logo ---
 const aa = [];
 for (const u of PAGES) {
-  await p.goto(base + u, { waitUntil: 'domcontentloaded' });
+  await p.goto(base + u, { waitUntil: 'load' });
   const ok = await p.evaluate(() => {
     const a = document.querySelector('.site-footer a[href="https://resumes.actorsaccess.com/nikoltsvetanova"]');
     const img = a && a.querySelector('img[src="/assets/img/actors-access.png"]');

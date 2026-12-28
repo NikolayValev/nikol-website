@@ -1,4 +1,4 @@
-// The enlarged picture view on Headshots and Gallery: close button, arrows,
+// The enlarged picture view on Headshots (the gallery has none): close button, arrows,
 // keyboard, swipe, page-coloured background, no lines, everything on screen.
 // Needs the local server: node tools/serve.mjs
 import puppeteer from 'puppeteer';
@@ -7,7 +7,7 @@ const b = await puppeteer.launch({ headless: 'new' });
 let bad = 0;
 const say = (l, ok, d = '') => { if (!ok) bad++; console.log(`${ok ? 'PASS' : 'FAIL'}  ${l}${d ? '  — ' + d : ''}`); };
 
-for (const url of ['/headshots', '/gallery']) {
+for (const url of ['/headshots']) {
   for (const [w, h] of [[1376, 833], [820, 1180], [390, 844], [844, 390]]) {
     const p = await b.newPage();
     const at = `${url} ${w}x${h}`;
@@ -60,6 +60,11 @@ for (const url of ['/headshots', '/gallery']) {
     await p.close();
   }
 }
+const g = await b.newPage();
+await g.goto('http://localhost:8080/gallery', { waitUntil: 'load' });
+await g.click('.mosaic .figure');
+const still = await g.evaluate(() => ({ path: location.pathname, dialogs: document.querySelectorAll('dialog').length, links: document.querySelectorAll('main a').length }));
+say('gallery pictures do not open or link anywhere', still.path === '/gallery' && still.dialogs === 0 && still.links === 0, JSON.stringify(still));
 await b.close();
 console.log(bad ? `\n${bad} FAILED` : '\nALL CHECKS PASSED');
 process.exit(bad ? 1 : 0);
