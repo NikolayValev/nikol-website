@@ -12,10 +12,11 @@ const WIDTHS = [640, 1280, 2400];
 
 // Source filenames are inconsistent (NTG7 vs NT_G8), so the map is explicit.
 const RENAMES = [
-  ['NT1.jpg', 'hero-01'],
-  ['NT2.jpg', 'hero-02'],
-  ['NT3.jpg', 'hero-03'],
-  ['NT4.jpg', 'hero-04'],
+  // Home pictures: NT1-NT4 cut to one shape, face centred (see README).
+  ['HOME1.jpg', 'home-01'],
+  ['HOME2.jpg', 'home-02'],
+  ['HOME3.jpg', 'home-03'],
+  ['HOME4.jpg', 'home-04'],
   // NTH6.jpg and NTH9.jpg are 72x72 placeholder thumbnails, not headshots.
   // They are deliberately excluded; there are 7 usable headshots, not 9.
   ['NTH1.jpg', 'headshot-01'],

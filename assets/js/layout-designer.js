@@ -112,20 +112,20 @@ function boot() {
     body.classList.toggle('ld-freeze', s.freeze);
 
     // Shapes. "same" crops every picture to one ratio (what the stylesheet
-    // does, at --home-ratio). "natural" shows each at its own ratio (--ar on
-    // each slide; 2.618544 is the four added up), all one height.
+    // does, at --home-ratio). "natural" shows the
+    // files' own shape, which is --home-ratio for all four.
     const slides = realSlides();
     if (s.shapes === 'same') {
       for (const li of slides) {
         li.style.aspectRatio = String(s.ratio);
         li.style.flex = `0 0 calc((100% - ${3 * s.picGap}px) / 4)`;
         const img = $('img', li);
-        if (img) { img.style.objectFit = 'cover'; img.style.objectPosition = '50% 35%'; }
+        if (img) { img.style.objectFit = 'cover'; img.style.objectPosition = '50% 0'; }
       }
     } else {
       for (const li of slides) {
-        li.style.aspectRatio = 'var(--ar)';
-        li.style.flex = `0 0 calc((100% - ${3 * s.picGap}px) * var(--ar) / 2.618544)`;
+        li.style.aspectRatio = 'var(--home-ratio)';
+        li.style.flex = `0 0 calc((100% - ${3 * s.picGap}px) / 4)`;
         const img = $('img', li);
         if (img) { img.style.objectFit = 'fill'; img.style.removeProperty('object-position'); }
       }

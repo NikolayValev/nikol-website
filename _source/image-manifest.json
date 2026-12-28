@@ -1,34 +1,34 @@
 {
-  "hero-01": {
-    "width": 3209,
-    "height": 4971,
+  "home-01": {
+    "width": 2798,
+    "height": 3994,
     "widths": [
       640,
       1280,
       2400
     ]
   },
-  "hero-02": {
-    "width": 3308,
-    "height": 5232,
+  "home-02": {
+    "width": 3081,
+    "height": 4398,
     "widths": [
       640,
       1280,
       2400
     ]
   },
-  "hero-03": {
-    "width": 2896,
-    "height": 4765,
+  "home-03": {
+    "width": 2688,
+    "height": 3837,
     "widths": [
       640,
       1280,
       2400
     ]
   },
-  "hero-04": {
-    "width": 3648,
-    "height": 4977,
+  "home-04": {
+    "width": 2998,
+    "height": 4280,
     "widths": [
       640,
       1280,

@@ -363,12 +363,12 @@ html:has(.is-home) { overflow: hidden; }
   height: 100vh;
   height: 100dvh;
   overflow: hidden;
-  /* Phones and tablets show the four pictures uncropped, 2x2, from their
-     width:height ratios (the --ar on each slide in index.html): 3209/4971,
-     3308/5232, 2896/4765, 3648/4977. A row of two is as tall as its width
-     over the two ratios added: 1/1.277807 + 1/1.340737 = 1.528427 widths of
-     height for the two rows. */
-  --home-k2: 1.528427;
+  /* Width : height of every home picture, on every device. The files are
+     already cut to this shape, so nothing is cropped further here. */
+  --home-ratio: 0.7005;
+  /* Height of the 2x2 block per unit of its width, gaps aside: two rows, each
+     half the width over the ratio. */
+  --home-k2: calc(1 / var(--home-ratio));
   /* Height of the two-line name per unit of its width: 2 lines x line-height
      1.05, over 7.7733em, the measured ink width of "TSVETANOVA" in Zalando
      Sans at weight 300 with 0.16em tracking. */
@@ -443,10 +443,6 @@ html:has(.is-home) { overflow: hidden; }
     --home-bottom: 3rem;
     --home-side: var(--gutter);
     --home-title: var(--step-4);
-    /* Width : height of every picture. Her export reads 0.9, but the pictures
-       she measured and sent were 276x394, which is this, and only 394-tall
-       pictures fill her 833px screen with the gaps above. */
-    --home-ratio: 0.7005;
     /* Everything but the pictures: the gaps, the name's ink (2 lines x 1.05,
        less the 0.33em the margins take back), the nav row, the icons. */
     --home-other: calc(
@@ -479,38 +475,31 @@ html:has(.is-home) { overflow: hidden; }
 }
 
 /* ---------- Picture strip (home) ---------- */
-/* Phones and tablets: a 2x2 block of four portraits at their own
-   proportions, nothing cropped. Each <li> carries its photo's width:height in
-   --ar (see index.html), and each row of two shares one height, so they are
-   slightly different widths. Desktop: a single row of four, all cropped to one
-   shape (the designer's choice; see "Home"). From 64em the row also rotates (see site.js); the 2x2 block does not,
-   because a rotating grid reads as a shuffle, not a strip. */
+/* Four portraits, all one size and shape (--home-ratio, on .is-home): a 2x2
+   grid on phones and tablets, a single row on desktop. From 64em the row also
+   rotates (see site.js); the 2x2 grid does not, because a rotating grid reads
+   as a shuffle, not a strip. */
 .strip { position: relative; }
 
 .strip-track {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--tile-gap);
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-/* Each slide grows in proportion to its ratio, from a basis in the same
-   proportion, so a row's pictures come out exactly as wide as their ratios say
-   (and so share one height). 66% is chosen so any two fit a row and any three
-   do not: that is what makes the wrap fall after the second picture. */
-.strip-slide {
-  flex: var(--ar) 1 calc(var(--ar) * 66%);
-  aspect-ratio: var(--ar);
-}
+.strip-slide { aspect-ratio: var(--home-ratio); }
 
 .strip-slide picture,
 .strip-slide img { width: 100%; height: 100%; }
+/* Only bites if the layout designer sets another shape; keeps the head in. */
+.strip-slide img { object-fit: cover; object-position: 50% 0; }
 
 @media (min-width: 64em) {
   .strip-track {
-    flex-wrap: nowrap;
+    display: flex;
     overflow-x: auto;
     scrollbar-width: none;
     -ms-overflow-style: none;
@@ -519,19 +508,9 @@ html:has(.is-home) { overflow: hidden; }
   .strip-track::-webkit-scrollbar { display: none; }
   .strip-track:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
 
-  /* Four across, all one size: the row less three gaps, in quarters, at the
-     one shape (--home-ratio, on .is-home), each photo cropped to fill it. The
-     clones site.js appends sit beyond the fourth and are scrolled into view
-     one at a time. */
-  .strip-slide {
-    flex: 0 0 calc((100% - (3 * var(--tile-gap))) / 4);
-    aspect-ratio: var(--home-ratio);
-  }
-  .strip-slide img {
-    object-fit: cover;
-    /* Above centre, where the faces are. */
-    object-position: 50% 35%;
-  }
+  /* Four across: the row less three gaps, in quarters. The clones site.js
+     appends sit beyond the fourth and are scrolled into view one at a time. */
+  .strip-slide { flex: 0 0 calc((100% - (3 * var(--tile-gap))) / 4); }
 }
 
 /* Load-in: a slow settle rather than a plain fade. On the image, so it stays

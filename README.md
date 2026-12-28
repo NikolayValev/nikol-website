@@ -128,16 +128,20 @@ Website". Two things about it are worth knowing before you touch the CSS:
   "Home" section of `assets/css/site.css`) or the name will no longer line up;
   `node tools/strip-test.mjs` fails with "name is as wide as the pictures".
 - **The desktop home is the layout designer's settings** (sent from a
-  1376x833 window): a 72px name, the four pictures cropped to one shape
+  1376x833 window): a 72px name, the four pictures in one shape
   (`--home-ratio`, 276x394) and one size, a 10px gap, and fixed gaps of
   60/58/34/32/48px down the page, all in the "Home" section of
   `assets/css/site.css`. The side margin (122px on her window) is `--gutter`
   on desktop, scaled with the window width, and the gallery, headshots and
-  reel share it. **On phones and tablets the home pictures are never
-  cropped**: each `<li class="strip-slide">` carries its photo's width:height
-  in `--ar`, and the 2x2 block is solved from those ratios (`--home-k2`). If
-  you swap a home photo, update its `--ar`, `--home-k2`, and `2.618544` in
-  `layout-designer.js`; the test "uncropped on phones and tablets" catches a
+  reel share it.
+- **The four home pictures are one size on every device**: a 2x2 grid on
+  phones and tablets, a row on desktop. The shape is in the files, not the
+  CSS: `_source/images/HOME1-4.jpg` are `NT1-4.jpg` cut to 0.7005
+  (width:height) with the face centred and about 4.5% of clear backdrop above
+  the head. The originals stop right at the hair, so that strip of backdrop
+  was added in retouching, and in HOME2 the top ~30px of hair, which the
+  original cuts off, was filled in too. To swap one, supply a file already
+  cut that way; the test "one size and shape on every device" catches a
   mismatch.
 - **Every picture on the site has the same gap (`--tile-gap`, 10px)**, and in
   the gallery and headshots every picture is the same height. The gallery

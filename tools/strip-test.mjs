@@ -367,9 +367,8 @@ for (const [w, h] of [[1920, 1080], [1440, 900], [1280, 720], [1024, 768], [820,
 say("name lines up with the pictures; the designer's gaps above and below it", flush.length === 0, flush.join(' ; '));
 
 // --- picture shapes, and no wasted screen ---
-// Phones and tablets: every picture at its own proportions (displayed
-// width:height equals the file's). Desktop: all four one size, at the
-// designer's 276x394 shape, and the row is as wide as the side margins allow
+// All four pictures are one size on every device, at the designer's 276x394
+// shape, and shown uncropped (the files are cut to it). Desktop: the row is as wide as the side margins allow
 // unless the screen's height stops it, in which case the page fills the screen.
 // Phones and tablets do not leave a band of empty cream under the copyright.
 const crop = [], gapBottom = [];
@@ -393,15 +392,15 @@ for (const [w, h] of [[1920, 1080], [1440, 900], [1366, 768], [1280, 720], [1024
       icons: innerHeight - document.querySelector('.socials').getBoundingClientRect().bottom,
     };
   });
+  if (m.sizes.length !== 1 || Math.abs(m.shape - 276 / 394) > 0.01) crop.push(`${w}x${h}: ${m.sizes.join(' ')}`);
+  if (m.off > 0.01) crop.push(`${w}x${h}: ${(m.off * 100).toFixed(1)}% off`);
   if (m.desktop) {
-    if (m.sizes.length !== 1 || Math.abs(m.shape - 276 / 394) > 0.01) crop.push(`${w}x${h}: ${m.sizes.join(' ')}`);
     if (m.row < m.room - 2 && m.icons > 48 + 12) gapBottom.push(`${w}x${h}: row ${Math.round(m.row)} of ${Math.round(m.room)}, ${Math.round(m.icons)}px below the icons`);
   } else {
-    if (m.off > 0.01) crop.push(`${w}x${h}: ${(m.off * 100).toFixed(1)}% off`);
     if (m.below > 40) gapBottom.push(`${w}x${h}: ${Math.round(m.below)}px below the copyright`);
   }
 }
-say('pictures: one size and shape on desktop, uncropped on phones and tablets', crop.length === 0, crop.join(' ; '));
+say('pictures: one size and shape on every device, uncropped', crop.length === 0, crop.join(' ; '));
 say('no wasted screen: the row reaches the side margins, or the page fills the height', gapBottom.length === 0, gapBottom.join(' ; '));
 
 // --- one gap between pictures, one side margin ---

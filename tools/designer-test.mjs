@@ -94,7 +94,7 @@ say('"same shape": all four are the chosen ratio', ratios.every((x) => Math.abs(
 await set(p, 'shapes', 'natural');
 c = await state(p);
 const nat = c.slides.map((r) => (r[1] - r[0]) / (r[3] - r[2]));
-say('"as photographed": back to their own ratios', Math.abs(nat[3] - 0.733) < 0.01 && Math.abs(nat[0] - 0.6455) < 0.01, nat.map((x) => x.toFixed(3)).join(' '));
+say('"as photographed": back to the shape of the files', nat.every((x) => Math.abs(x - 0.7005) < 0.01), nat.map((x) => x.toFixed(3)).join(' '));
 
 // title alignment
 await set(p, 'titleAlign', 'edges');

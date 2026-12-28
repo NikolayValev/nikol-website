@@ -1,6 +1,5 @@
 #!/bin/sh
-# Vercel preview build (branch vercel-preview only; HostGator is still the real
-# host). Copies exactly the files in deploy-manifest.txt, minus .htaccess and
+# Vercel preview build (HostGator is still the real host). Copies exactly the files in deploy-manifest.txt, minus .htaccess and
 # README.md, into public/, so _source/, tools/ and docs/ are never served.
 set -e
 rm -rf public
