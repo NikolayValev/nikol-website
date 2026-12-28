@@ -25,10 +25,11 @@ Before deploying, check nothing broke:
 node tools/check-links.mjs      # every local reference resolves
 node tools/strip-test.mjs      # home strip, nav, and the redesigned pages
 node tools/gallery-test.mjs    # the gallery mosaic still reads as a mosaic
+node tools/lightbox-test.mjs   # the enlarged view: arrows, swipe, close
 npx html-validate index.html about.html headshots.html reel.html resume.html gallery.html contact.html 404.html
 ```
 
-The two puppeteer scripts need `node tools/serve.mjs` already running.
+The puppeteer scripts need `node tools/serve.mjs` already running.
 
 ## Layout
 

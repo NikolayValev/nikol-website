@@ -212,7 +212,7 @@ const about = await p.evaluate(() => ({
 say('about has no portrait', about.portraits === 0, `${about.portraits} found`);
 say('about prose is centred', about.centred);
 say('about marked current in nav', about.current === 'About', `current: ${about.current}`);
-say('about still shows credits', about.credits === 1);
+say('no credits or copyright in the footer', about.credits === 0);
 await p.close();
 
 // --- resume and contact are pages of their own again ---

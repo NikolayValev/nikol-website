@@ -92,11 +92,19 @@ function initLightbox() {
 
   const dialog = document.createElement('dialog');
   dialog.className = 'lightbox';
-  const img = document.createElement('img');
-  dialog.append(img);
+  dialog.setAttribute('aria-label', 'Enlarged picture');
+  // Focus lands on the dialog itself, so opening it does not outline a button.
+  dialog.tabIndex = -1;
+  dialog.innerHTML = `
+    <img alt="">
+    <button type="button" class="lightbox-prev" aria-label="Previous picture"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 7 12l8 8"/></svg></button>
+    <button type="button" class="lightbox-next" aria-label="Next picture"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 4 8 8-8 8"/></svg></button>
+    <button type="button" class="lightbox-close" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg></button>`;
+  const img = dialog.querySelector('img');
   document.body.append(dialog);
 
   const sources = [...triggers];
+  const at = (i) => sources[(i + sources.length) % sources.length];
   let index = 0;
 
   function show(i) {
@@ -104,6 +112,8 @@ function initLightbox() {
     const link = sources[index];
     img.src = link.getAttribute('href');
     img.alt = link.dataset.alt ?? '';
+    // Fetch the neighbours so the arrows feel immediate.
+    for (const near of [at(index + 1), at(index - 1)]) new Image().src = near.getAttribute('href');
   }
 
   triggers.forEach((link, i) => {
@@ -111,9 +121,15 @@ function initLightbox() {
       event.preventDefault();
       show(i);
       dialog.showModal();
+      dialog.focus();
     });
   });
 
+  dialog.querySelector('.lightbox-prev').addEventListener('click', () => show(index - 1));
+  dialog.querySelector('.lightbox-next').addEventListener('click', () => show(index + 1));
+  dialog.querySelector('.lightbox-close').addEventListener('click', () => dialog.close());
+
+  // The empty space around the picture closes it too.
   dialog.addEventListener('click', (event) => {
     if (event.target === dialog) dialog.close();
   });
@@ -122,6 +138,24 @@ function initLightbox() {
     if (event.key === 'ArrowRight') show(index + 1);
     if (event.key === 'ArrowLeft') show(index - 1);
   });
+
+  // Swipe sideways with one finger. A second finger means a pinch, and a
+  // zoomed-in visitor is panning, so neither turns the page.
+  let start = null;
+  dialog.addEventListener('touchstart', (event) => {
+    const zoomed = (window.visualViewport?.scale ?? 1) > 1.01;
+    start = event.touches.length === 1 && !zoomed
+      ? { x: event.touches[0].clientX, y: event.touches[0].clientY }
+      : null;
+  }, { passive: true });
+  dialog.addEventListener('touchend', (event) => {
+    if (!start) return;
+    const dx = event.changedTouches[0].clientX - start.x;
+    const dy = event.changedTouches[0].clientY - start.y;
+    start = null;
+    if (Math.abs(dx) < 40 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+    show(dx < 0 ? index + 1 : index - 1);
+  }, { passive: true });
 }
 
 function initVideoFacade() {
