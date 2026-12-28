@@ -113,6 +113,17 @@ a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.18e
   outline-offset: 3px;
 }
 
+/* No lines around pictures, at the owner's request: not on a selected picture,
+   the home strip, the page body or the enlarged view, nor a tap highlight on
+   phones. Keyboard users get a slight dimming of the picture instead (and, in
+   the gallery, its caption); everything else keeps the outline above. */
+main:focus-visible,
+.strip-track:focus-visible,
+.lightbox:focus-visible,
+[data-lightbox]:focus-visible { outline: none; }
+[data-lightbox] { -webkit-tap-highlight-color: transparent; }
+[data-lightbox]:focus-visible img { opacity: 0.8; }
+
 /* ---------- Utilities ---------- */
 .wrap {
   width: min(100% - (2 * var(--gutter)), var(--content));
@@ -299,8 +310,7 @@ a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.18e
   border-block-start: 1px solid var(--line);
 }
 
-/* One centred column: icons, then credits, then the copyright at the very
-   bottom (source order is the same). */
+/* One centred column: icons, then credits. */
 .footer-inner {
   display: flex;
   flex-direction: column;
@@ -308,13 +318,6 @@ a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.18e
   text-align: center;
 }
 
-.footer-note {
-  margin-block-start: var(--space-s);
-  font-size: var(--step--2);
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--ink-muted);
-}
 
 .socials {
   display: flex;
@@ -380,10 +383,8 @@ html:has(.is-home) { overflow: hidden; }
      shrinks the block rather than clipping the nav. */
   --home-other: calc(
     var(--space-xl) + var(--space-l) + var(--step-3) + var(--space-2xs) * 2 +
-    var(--space-m) + 1.5rem + var(--space-s) + 1.75rem + var(--home-note)
+    var(--space-m) + 1.5rem + var(--space-s) + 1.75rem
   );
-  /* The copyright line under the icons: 1rem of space, then a 1rem line. */
-  --home-note: 2rem;
   --home-fit: calc(
     (100svh - var(--home-other) + var(--tile-gap) * var(--home-k2) - var(--tile-gap)) /
     (var(--home-name) + var(--home-k2))
@@ -409,7 +410,7 @@ html:has(.is-home) { overflow: hidden; }
   margin-inline: -0.02em -0.173em;
 }
 
-/* The home frames carry the icon row and the copyright under it — no rule,
+/* The home frames carry only the icon row — no rule,
    no credits. */
 .is-home .site-footer {
   margin-block-start: var(--space-m);
@@ -417,10 +418,6 @@ html:has(.is-home) { overflow: hidden; }
   border-block-start: 0;
 }
 .is-home .footer-credit { display: none; }
-.is-home .footer-note {
-  margin-block-start: calc(var(--home-note) / 2);
-  line-height: calc(var(--home-note) / 2);
-}
 
 @media (min-width: 64em) {
   /* Desktop: the layout designer's settings (window 1376x833). Four pictures
@@ -432,7 +429,7 @@ html:has(.is-home) { overflow: hidden; }
        58  baseline to the pictures
        34  pictures to the nav
        32  nav to the icons
-       48  icons to the bottom of the screen (the copyright sits in it)
+       48  icons to the bottom of the screen
      The margins below take off the font's own space above the capitals
      (0.16em) and below the baseline (0.17em). */
   .is-home {
@@ -470,7 +467,7 @@ html:has(.is-home) { overflow: hidden; }
   .is-home > .site-nav { order: 3; margin-block-start: var(--home-nav-gap); }
   .is-home .site-footer {
     margin-block-start: 0;
-    padding-block: var(--home-footer-gap) calc(var(--home-bottom) - var(--home-note));
+    padding-block: var(--home-footer-gap) var(--home-bottom);
   }
 }
 
@@ -506,7 +503,6 @@ html:has(.is-home) { overflow: hidden; }
     overscroll-behavior-x: contain;
   }
   .strip-track::-webkit-scrollbar { display: none; }
-  .strip-track:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
 
   /* Four across: the row less three gaps, in quarters. The clones site.js
      appends sit beyond the fourth and are scrolled into view one at a time. */

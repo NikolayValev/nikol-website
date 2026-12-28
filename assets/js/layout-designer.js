@@ -105,10 +105,7 @@ function boot() {
   function applyStatic() {
     body.style.setProperty('--tile-gap', `${s.picGap}px`);
     nav.style.marginBlockStart = `${s.gapNav}px`;
-    // The copyright sits inside the gap under the icons.
-    const note = $('.footer-note', footer);
-    const noteH = note ? note.offsetHeight + parseFloat(getComputedStyle(note).marginBlockStart) : 0;
-    footer.style.paddingBlock = `${s.gapFooter}px ${Math.max(0, s.gapBottom - noteH)}px`;
+    footer.style.paddingBlock = `${s.gapFooter}px ${s.gapBottom}px`;
     body.classList.toggle('ld-freeze', s.freeze);
 
     // Shapes. "same" crops every picture to one ratio (what the stylesheet

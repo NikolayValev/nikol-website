@@ -36,7 +36,7 @@ say('slides duplicated for a seamless loop', geo.total === 8 && geo.clones === 4
 say('no play/pause control', (await p.$$('.strip-toggle')).length === 0);
 say('no dot indicators', (await p.$$('.strip-dot')).length === 0);
 
-// The landing frames carry the icon row and the copyright under it — no rule,
+// The landing frames carry only the icon row — no copyright, no rule,
 // no credits.
 const homeFooter = await p.evaluate(() => {
   const f = document.querySelector('.site-footer');
@@ -49,14 +49,14 @@ const homeFooter = await p.evaluate(() => {
   };
   return {
     socials: f.querySelectorAll('.socials a').length,
-    noteShown: shown('.footer-note'),
+    noteShown: /©/.test(f.textContent),
     creditShown: shown('.footer-credit'),
     rule: getComputedStyle(f).borderTopWidth,
   };
 });
-say('home footer is the icon row and the copyright', homeFooter
+say('home footer is the icon row only', homeFooter
     && homeFooter.socials === 4
-    && homeFooter.noteShown
+    && !homeFooter.noteShown
     && !homeFooter.creditShown
     && homeFooter.rule === '0px',
     JSON.stringify(homeFooter));
@@ -370,7 +370,7 @@ say("name lines up with the pictures; the designer's gaps above and below it", f
 // All four pictures are one size on every device, at the designer's 276x394
 // shape, and shown uncropped (the files are cut to it). Desktop: the row is as wide as the side margins allow
 // unless the screen's height stops it, in which case the page fills the screen.
-// Phones and tablets do not leave a band of empty cream under the copyright.
+// Phones and tablets do not leave a band of empty cream under the icons.
 const crop = [], gapBottom = [];
 for (const [w, h] of [[1920, 1080], [1440, 900], [1366, 768], [1280, 720], [1024, 768], [820, 1180], [768, 1024], [390, 844], [375, 667]]) {
   await p.setViewport({ width: w, height: h });
@@ -388,7 +388,6 @@ for (const [w, h] of [[1920, 1080], [1440, 900], [1366, 768], [1280, 720], [1024
       shape: slides[0].width / slides[0].height,
       row: slides[slides.length - 1].right - slides[0].left,
       room: document.documentElement.clientWidth - 2 * px('var(--gutter)'),
-      below: innerHeight - document.querySelector('.footer-note').getBoundingClientRect().bottom,
       icons: innerHeight - document.querySelector('.socials').getBoundingClientRect().bottom,
     };
   });
@@ -397,7 +396,7 @@ for (const [w, h] of [[1920, 1080], [1440, 900], [1366, 768], [1280, 720], [1024
   if (m.desktop) {
     if (m.row < m.room - 2 && m.icons > 48 + 12) gapBottom.push(`${w}x${h}: row ${Math.round(m.row)} of ${Math.round(m.room)}, ${Math.round(m.icons)}px below the icons`);
   } else {
-    if (m.below > 40) gapBottom.push(`${w}x${h}: ${Math.round(m.below)}px below the copyright`);
+    if (m.icons > 56) gapBottom.push(`${w}x${h}: ${Math.round(m.icons)}px below the icons`);
   }
 }
 say('pictures: one size and shape on every device, uncropped', crop.length === 0, crop.join(' ; '));
