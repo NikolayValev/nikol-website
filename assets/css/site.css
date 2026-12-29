@@ -53,6 +53,9 @@
      every page and every screen. And one smallest side margin for the page
      and for pictures (widened on desktop, below). */
   --tile-gap: 0.625rem;
+  /* The phone and tablet menu's "+" and "×". The home page's height sum
+     (--home-other) counts it too. */
+  --menu-icon: 2.25rem;
   --gutter: var(--space-s);
 
   /* The comps centre their prose in a column narrower than the page. */
@@ -267,7 +270,7 @@ main:focus-visible,
 @media (max-width: 63.999em) {
   .nav-toggle {
     display: block;
-    font-size: var(--step-3);
+    font-size: var(--menu-icon);
   }
 
   .nav-list {
@@ -294,8 +297,8 @@ main:focus-visible,
     inset-block-start: var(--space-2xl);
     inset-inline: 0;
     z-index: 15;
-    width: 3rem;
-    font-size: var(--step-3);
+    width: 3.5rem;
+    font-size: var(--menu-icon);
   }
   /* The close control belongs to the sheet: with the sheet shut there is
      nothing for it to close, and a stray "×" under the name is confusing. */
@@ -374,7 +377,7 @@ html:has(.is-home) { overflow: hidden; }
      tablet does not stretch it, and floored at 10rem so a squat window
      shrinks the block rather than clipping the nav. */
   --home-other: calc(
-    var(--space-xl) + var(--space-l) + var(--step-3) + var(--space-2xs) * 2 +
+    var(--space-xl) + var(--space-l) + var(--menu-icon) + var(--space-2xs) * 2 +
     var(--space-m) + 1.5rem + var(--space-s) + 1.75rem
   );
   --home-fit: calc(
